@@ -26,7 +26,7 @@ Plain HTML + CSS + JavaScript, no build step and no dependencies. Data is kept i
 | --- | --- |
 | `index.html` | App shell |
 | `styles.css` | Design, themes, dark mode, animations |
-| `app.js` | All app logic (data, screens, i18n, PIN, WebAuthn, backup) |
+| `js/` | App logic in 5 files: helpers, Pashto/English text, data and router, screens, WhatsApp/backup/security/settings |
 | `sw.js` | Service worker (offline) |
 | `manifest.webmanifest`, `icons/` | PWA install |
 
