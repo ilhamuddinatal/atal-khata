@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ps" dir="rtl" data-theme="emerald" data-mode="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ATAL KHATA — ډیجیټل کهاته</title>
+<meta name="description" content="ATAL KHATA: د پیرودونکو د پور، پېرودو او پیسو ورکړې ډیجیټل کهاته. Digital khata / ledger by Ilhamuddin Atal." />
+<meta name="theme-color" content="#0f9d6b" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="ATAL KHATA" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="splash" class="splash"><div class="splash-logo"><span>ATAL</span><small>KHATA</small></div></div>
+<div id="lock" class="lock hidden" aria-live="polite"></div>
+<div id="app" class="app">
+  <header class="topbar" id="topbar"></header>
+  <main id="view" class="view"></main>
+  <nav class="bottomnav" id="bottomnav"></nav>
+</div>
+<div id="sheet-root"></div>
+<div id="toast-root" class="toast-root"></div>
+<div id="install-root"></div>
+<div id="print-root" class="print-root"></div>
+<noscript>ATAL KHATA needs JavaScript. دا اپ جاواسکرېپټ ته اړتیا لري.</noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
