@@ -9,8 +9,8 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch { delete mem[k]; } },
 };
 const defaultSettings = () => ({
-  shopName: "ATAL KHATA", ownerName: "الهام الدین اتل", ownerNameEn: "Ilhamuddin Atal", photo: "",
-  lang: "ps", theme: "emerald", mode: "light",
+  shopName: "ATAL KHATA", ownerName: "الهام الدین اتل", ownerNameEn: "Ilhamuddin Atal", photo: typeof OWNER_PHOTO === "string" ? OWNER_PHOTO : "",
+  lang: "ps", theme: "atal", mode: "dark",
   pinHash: "", pinSalt: "", fpId: "", autoLockMin: 2,
   installDismissed: 0,
 });
@@ -194,11 +194,11 @@ function applyLook() {
   root.dataset.theme = S().theme;
   root.dataset.mode = S().mode;
   const brand = getComputedStyle(root).getPropertyValue("--brand").trim() || "#0f9d6b";
-  const m = $("meta[name=theme-color]"); if (m) m.setAttribute("content", S().mode === "dark" ? "#0b1411" : brand);
+  const m = $("meta[name=theme-color]"); if (m) m.setAttribute("content", S().mode === "dark" ? "#07111f" : brand);
   document.title = `${S().shopName || "ATAL KHATA"} — ${isPs() ? "ډیجیټل کهاته" : "Digital Khata"}`;
 }
 const THEMES = [
-  { id: "emerald", c: "#0f9d6b" }, { id: "ocean", c: "#1f6feb" }, { id: "violet", c: "#7c4dff" },
+  { id: "atal", c: "#00d9ff" }, { id: "emerald", c: "#0f9d6b" }, { id: "ocean", c: "#1f6feb" }, { id: "violet", c: "#7c4dff" },
   { id: "rose", c: "#e0457b" }, { id: "amber", c: "#e8890c" }, { id: "teal", c: "#0e9aa7" },
 ];
 
