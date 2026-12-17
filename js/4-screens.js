@@ -82,7 +82,7 @@ function renderDashboard(view) {
   <section class="hero">
     <div class="hero-top">${avatar()}<div class="who"><div class="greet">${esc(greeting())} 👋</div><div class="name ell">${esc(ownerName())}</div><span class="shop ell">${ic("store").replace("<svg", "<svg style=\"width:13px;height:13px\"")}${esc(S().shopName || "ATAL KHATA")}</span></div></div>
     <div class="clock-wrap">${clockSVG()}<div class="digital" id="digital"></div><div class="datebar" id="datebar"></div></div>
-    <div class="debt-box"><div class="lbl">${esc(t("totalDebt"))} (پور)</div><div class="big">${countMoney(g.debt)}</div><span class="chip-debt">${esc(t("debtNote"))}</span></div>
+    <div class="debt-box"><div class="lbl">${esc(t("totalDebt"))}${isPs() ? "" : " (پور)"}</div><div class="big">${countMoney(g.debt)}</div><span class="chip-debt">${esc(t("debtNote"))}</span></div>
   </section>
   <div class="quick reveal">
     <button class="qbtn" id="q-new"><span class="qi">${ic("userPlus")}</span><span class="ell">${esc(t("newCustomer"))}</span></button>
@@ -144,7 +144,9 @@ function renderCustomers(view) {
   $("#c-q").addEventListener("input", (e) => { ui.q = e.target.value; draw(); });
   $$("#c-filter [data-f]").forEach((b) => b.onclick = () => { ui.filter = b.dataset.f; $$("#c-filter [data-f]").forEach((x) => x.classList.toggle("on", x === b)); draw(); });
   $$("#c-filter [data-s]").forEach((b) => b.onclick = () => { ui.sort = b.dataset.s; $$("#c-filter [data-s]").forEach((x) => x.classList.toggle("on", x === b)); draw(); });
-  $("#c-add").onclick = () => customerForm();
+  const fab = $("#c-add");
+  fab.onclick = () => customerForm();
+  $("#fab-root").appendChild(fab);
 }
 
 function customerForm(existing) {
