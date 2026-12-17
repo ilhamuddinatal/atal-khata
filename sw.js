@@ -1,5 +1,5 @@
 /* ATAL KHATA service worker: precache the app shell so it works fully offline. */
-const VERSION = "atal-khata-v1.2.0";
+const VERSION = "atal-khata-v1.2.1";
 const SHELL = ["./", "index.html", "styles.css", "layout.css", "brand.css", "js/0-photo.js", "js/1-base.js", "js/2-i18n.js", "js/3-core.js", "js/4-screens.js", "js/5-app.js", "js/6-brand.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-maskable.svg", "offline.html"];
 const FONT_CACHE = "atal-khata-fonts";
 
