@@ -1,0 +1,78 @@
+/* ATAL KHATA — full-screen layout for computers and phone polish */
+/* ---------- full-screen layout for computers (1024px and wider) ---------- */
+.side-brand{display:none}
+@media (min-width:1024px){
+  :root{--side:252px}
+  .app{max-width:none;padding-bottom:28px;padding-inline-start:calc(var(--side) + 24px)}
+  .topbar{padding:16px 32px 12px 24px;max-width:1440px;margin:0 auto}
+  [dir="rtl"] .topbar{padding:16px 24px 12px 32px}
+  .view{padding:8px 32px 32px 24px;max-width:1440px;margin:0 auto}
+  [dir="rtl"] .view{padding:8px 24px 32px 32px}
+  .bottomnav{top:0;bottom:0;left:auto;right:auto;inset-inline-start:0;width:var(--side);padding:16px 0 16px 16px;justify-content:stretch}
+  [dir="rtl"] .bottomnav{padding:16px 16px 16px 0}
+  .bottomnav .inner{max-width:none;height:100%;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:26px}
+  .side-brand{display:flex;align-items:center;gap:12px;padding:6px 8px 18px;margin-bottom:8px;border-bottom:1px solid var(--line);position:relative;z-index:1}
+  .side-brand .logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#fff;flex:none;box-shadow:0 8px 20px color-mix(in srgb,var(--brand) 35%,transparent)}
+  .side-brand .logo svg{width:22px;height:22px}
+  .side-brand b{display:block;font:800 15px/1.2 "Manrope",var(--font);letter-spacing:.04em}
+  .side-brand small{display:block;font-size:12px;color:var(--muted)}
+  .bottomnav a{flex-direction:row;gap:12px;padding:13px 14px;font-size:14.5px;justify-content:flex-start}
+  .bottomnav a.on svg{transform:scale(1.1)}
+  .bottomnav .pill{bottom:auto}
+  .fab{inset-inline-end:40px;bottom:36px;width:62px;height:62px}
+  .install{left:auto;right:auto;inset-inline-end:28px;bottom:28px;margin:0;width:440px}
+  /* centered dialog instead of bottom sheet */
+  .sheet{inset:0;margin:auto;height:max-content;max-height:86vh;width:min(560px,92vw);border-radius:28px;padding:22px 26px;animation:modalIn .32s var(--ease) both}
+  .sheet.closing{animation:modalOut .2s ease both}
+  .sheet .grab{display:none}
+  /* dashboard: big hero on one side, numbers on the other */
+  .route-home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 22px;align-items:start}
+  .route-home > *{grid-column:2}
+  .route-home > .hero{grid-column:1;grid-row:1 / span 5;margin-bottom:0;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:26px}
+  .route-home > .dash-grid{grid-column:1 / -1;margin-top:22px}
+  .route-home .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route-home .analog{width:min(280px,22vw)}
+  .route-home .digital{font-size:52px}
+  .route-home .debt-box .big{font-size:48px}
+  .route-home .qbtn{padding:18px 8px;font-size:14px}
+  .route-home .stat{padding:16px 18px}
+  .route-home .stat .v{font-size:24px}
+  .dash-grid{gap:22px}
+  /* customers: two columns of rows */
+  .route-customers .searchbar{max-width:640px}
+  #c-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  #c-list .row:nth-last-child(2):nth-child(odd){border-bottom:0}
+  /* one customer: summary on one side, history on the other */
+  .route-customer{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:0 22px;align-items:start}
+  .route-customer > *{grid-column:1}
+  .route-customer > :nth-child(4){grid-column:2;grid-row:1 / span 6}
+  /* report and settings */
+  .route-report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:start}
+  .route-report > *{grid-column:1 / -1}
+  .route-report > :nth-child(3){grid-column:1}
+  .route-report > :nth-child(4){grid-column:2;grid-row:3 / span 2}
+  .route-report > :nth-child(5){grid-column:1}
+  .route-report > :nth-child(6){grid-column:1 / -1;max-width:560px}
+  .route-settings{columns:2;column-gap:22px}
+  .route-settings > .card{break-inside:avoid;display:block}
+  .route-settings > .profile-card{display:flex}
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes modalOut{to{opacity:0;transform:scale(.96)}}
+
+/* ---------- phones: tighter, cleaner hero ---------- */
+@media (max-width:640px){
+  .hero{border-radius:24px;padding:16px}
+  .hero-top .avatar{width:56px;height:56px}
+  .clock-wrap{margin:14px 0 4px}
+  .digital{margin-top:12px}
+  .debt-box{margin-top:14px;padding:12px 14px}
+  .stat .dot{width:26px;height:26px;inset-inline-end:10px;top:10px}
+  .topbar{padding:10px 14px}
+  .icon-btn{width:40px;height:40px}
+}
+@media (min-width:1024px){
+  .chart{max-height:300px}
+  .balance b{font-size:19px}
+  .balance div{padding:12px 8px}
+}
