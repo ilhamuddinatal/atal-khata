@@ -213,8 +213,11 @@ function render(animate = true) {
   if (r.name === "customer" && !customerById(r.id)) { go("customers"); return; }
   renderTopbar(r);
   renderNav(r);
+  let fabRoot = $("#fab-root");
+  if (!fabRoot) { fabRoot = document.createElement("div"); fabRoot.id = "fab-root"; document.body.appendChild(fabRoot); }
+  fabRoot.innerHTML = "";
   const view = $("#view");
-  view.classList.remove("view-enter");
+  view.className = "view route-" + (r.name || "home");
   routes()[r.name](view, r.id);
   if (animate && !reduceMotion()) { void view.offsetWidth; view.classList.add("view-enter"); }
   countUp(view);
@@ -240,15 +243,15 @@ function renderNav(r) {
   const active = r.name === "customer" ? "customers" : r.name;
   const idx = items.findIndex((i) => i[0] === active);
   const nav = $("#bottomnav");
-  nav.innerHTML = `<div class="inner"><span class="pill"></span>${items.map(([p, i, l]) => `<a href="#/${p}" class="${p === active ? "on" : ""}">${ic(i)}<span class="ell">${esc(l)}</span></a>`).join("")}</div>`;
+  nav.innerHTML = `<div class="inner"><div class="side-brand"><span class="logo">${ic("book")}</span><span><b>${esc(S().shopName || "ATAL KHATA")}</b><small>${isPs() ? "ډیجیټل کهاته" : "Digital Khata"}</small></span></div><span class="pill"></span>${items.map(([p, i, l]) => `<a href="#/${p}" class="${p === active ? "on" : ""}">${ic(i)}<span class="ell">${esc(l)}</span></a>`).join("")}</div>`;
   const inner = $(".inner", nav), pill = $(".pill", nav);
-  if (navPos) { pill.style.transition = "none"; pill.style.width = navPos.w + "px"; pill.style.left = navPos.l + "px"; }
+  const put = (p) => { pill.style.width = p.w + "px"; pill.style.left = p.l + "px"; pill.style.height = p.h + "px"; pill.style.top = p.t + "px"; };
+  if (navPos) { pill.style.transition = "none"; put(navPos); }
   const place = () => {
     const a = $$("a", inner)[idx]; if (!a) return;
     pill.style.transition = "";
-    navPos = { w: a.offsetWidth, l: a.offsetLeft };
-    pill.style.width = navPos.w + "px";
-    pill.style.left = navPos.l + "px";
+    navPos = { w: a.offsetWidth, l: a.offsetLeft, h: a.offsetHeight, t: a.offsetTop };
+    put(navPos);
   };
   requestAnimationFrame(() => requestAnimationFrame(place));
 }
