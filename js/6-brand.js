@@ -41,4 +41,10 @@ if (Object.keys(legacyData()).length && !S().legacyNoticed) {
   S().legacyNoticed = 1; save();
   setTimeout(() => toast(lt("toast"), "info"), 1400);
 }
+/* inside the ATAL KHATA Android app: save backups to the phone and print through Android */
+if (window.AtalAndroid) {
+  download = function (name, text, type) { window.AtalAndroid.saveText(name, text, type || "application/octet-stream"); };
+  window.print = function () { window.AtalAndroid.print(); };
+  document.documentElement.classList.add("in-app");
+}
 if (currentRoute().name === "settings") render(false);
