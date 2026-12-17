@@ -1,0 +1,18 @@
+{
+  "name": "ATAL KHATA — ډیجیټل کهاته",
+  "short_name": "ATAL KHATA",
+  "description": "د پیرودونکو د پور او پیسو ډیجیټل کهاته — Digital khata / ledger",
+  "lang": "ps",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7f6",
+  "theme_color": "#0f9d6b",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
